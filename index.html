@@ -7,363 +7,512 @@
 <meta name="theme-color" content="#d8effd">
 <meta name="description" content="สิ่งเล็ก ๆ ที่เรียกว่าเรา — ประกาศรายชื่อผู้ได้รับสิทธิ์และผังที่นั่ง">
 <title>สิ่งเล็ก ๆ ที่เรียกว่าเรา | A Little Thing Called Us</title>
+
+<!-- PARK'S BIRTHDAY 2027 — V3.6 -->
+
 <style>
-/* PARK Birthday - V3.5 Mobile Responsive Seat Plan */
-
-:root{
-  --navy:#1b4169;
-  --blue:#dbeefa;
-  --blue2:#b6ddf5;
-  --cream:#fffaf1;
-  --pink:#f7bfd0;
-  --stroke:#c8e2f4;
-  --muted:#5a738a;
+:root {
+  --navy: #1b4169;
+  --blue: #dbeefa;
+  --blue2: #b6ddf5;
+  --cream: #fffaf1;
+  --pink: #f7bfd0;
+  --stroke: #c8e2f4;
+  --muted: #5a738a;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:Tahoma,'Noto Sans Thai',system-ui,sans-serif;
-  color:var(--navy);
-  background:linear-gradient(140deg,#d9f1ff 0%,#fffaf2 45%,#f9f3eb 100%);
-  min-height:100vh;
+* {
+  box-sizing: border-box;
 }
 
-button,input,a{font:inherit}
-
-.shell{
-  width:min(900px,calc(100% - 28px));
-  margin:32px auto 60px;
+html {
+  scroll-behavior: smooth;
 }
 
-.hero,.panel{
-  background:rgba(255,252,246,.96);
-  border:1px solid #d0e6f4;
-  border-radius:24px;
-  box-shadow:0 12px 32px rgba(33,92,134,.055);
+body {
+  margin: 0;
+  font-family: Tahoma, 'Noto Sans Thai', system-ui, sans-serif;
+  color: var(--navy);
+  background: linear-gradient(
+    140deg,
+    #d9f1ff 0%,
+    #fffaf2 45%,
+    #f9f3eb 100%
+  );
+  min-height: 100vh;
 }
 
-.hero{
-  text-align:center;
-  padding:32px 20px 28px;
+button, input, a {
+  font: inherit;
 }
 
-.kicker{
-  font-size:.82rem;
-  letter-spacing:.18em;
-  font-weight:700;
-  color:#6686a2;
+.shell {
+  width: min(900px, calc(100% - 28px));
+  margin: 32px auto 60px;
+  min-width: 0;
 }
 
-.mark{
-  font-size:1.35rem;
-  color:#ec9eb6;
-  margin:12px auto 0;
+.hero, .panel {
+  background: rgba(255,252,246,.96);
+  border: 1px solid #d0e6f4;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(33,92,134,.055);
+  min-width: 0;
 }
 
-.hero h1{
-  font-size:clamp(1.85rem,6vw,3.1rem);
-  margin:4px 0 0;
-  line-height:1.5;
+.hero {
+  text-align: center;
+  padding: 32px 20px 28px;
 }
 
-.english{
-  color:#688aa4;
-  letter-spacing:.02em;
-  margin:0;
+.kicker {
+  font-size: .82rem;
+  letter-spacing: .18em;
+  font-weight: 700;
+  color: #6686a2;
 }
 
-.date-pill{
-  display:inline-block;
-  background:var(--blue);
-  padding:10px 21px;
-  border-radius:999px;
-  font-weight:700;
-  margin-top:18px;
+.mark {
+  font-size: 1.35rem;
+  color: #ec9eb6;
+  margin: 12px auto 0;
 }
 
-.sub{
-  color:var(--muted);
-  margin:12px auto 0;
+.hero h1 {
+  font-size: clamp(1.85rem, 6vw, 3.1rem);
+  margin: 4px 0 0;
+  line-height: 1.5;
 }
 
-.panel{
-  margin-top:18px;
-  padding:22px;
+.english {
+  color: #688aa4;
+  letter-spacing: .02em;
+  margin: 0;
 }
 
-.panel h2{
-  font-size:1.13rem;
-  margin:0 0 18px;
+.date-pill {
+  display: inline-block;
+  background: var(--blue);
+  padding: 10px 21px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-top: 18px;
 }
 
-.callout{
-  background:#eaf5fd;
-  padding:17px 18px;
-  border-radius:14px;
-  line-height:1.85;
+.sub {
+  color: var(--muted);
+  margin: 12px auto 0;
 }
 
-.callout strong{font-size:1rem}
-.muted{color:var(--muted)}
-
-.links{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:15px;
+.panel {
+  margin-top: 18px;
+  padding: 22px;
 }
 
-.link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #bedeee;
-  border-radius:12px;
-  padding:11px 15px;
-  text-decoration:none;
-  color:var(--navy);
-  background:white;
-  font-weight:700;
+.panel h2 {
+  font-size: 1.13rem;
+  margin: 0 0 18px;
 }
 
-.link.primary{
-  background:#80bde7;
-  border-color:#80bde7;
-  color:#fff;
+.callout {
+  background: #eaf5fd;
+  padding: 17px 18px;
+  border-radius: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
-.note{
-  font-size:.82rem;
-  color:var(--muted);
-  line-height:1.8;
+.callout strong {
+  font-size: 1rem;
 }
 
-/* SEAT PLAN */
-
-.stage{
-  width:min(490px,100%);
-  margin:5px auto 18px;
-  padding:12px 18px;
-  text-align:center;
-  border-radius:12px;
-  background:#fff3df;
-  font-weight:700;
-  letter-spacing:.07em;
+.muted {
+  color: var(--muted);
 }
 
-.seat-wrap{
-  width:100%;
-  min-width:0;
-  padding-bottom:8px;
+.links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
 }
 
-.seats{
-  display:grid;
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bedeee;
+  border-radius: 12px;
+  padding: 11px 15px;
+  text-decoration: none;
+  color: var(--navy);
+  background: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link.primary {
+  background: #80bde7;
+  border-color: #80bde7;
+  color: #fff;
+}
+
+.note {
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* =========================
+   RESPONSIVE SEAT PLAN
+   ========================= */
+
+.stage {
+  width: min(490px, 100%);
+  margin: 5px auto 18px;
+  padding: 12px 18px;
+  text-align: center;
+  border-radius: 12px;
+  background: #fff3df;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+.seat-wrap {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.seats {
+  display: grid;
   grid-template-columns:
-    repeat(4,minmax(0,1fr))
+    repeat(4, minmax(0, 1fr))
     18px
-    repeat(4,minmax(0,1fr));
-  gap:7px;
-  width:min(670px,100%);
-  min-width:0;
-  margin:auto;
+    repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: min(670px, 100%);
+  min-width: 0;
+  margin: auto;
 }
 
-.seat{
-  width:100%;
-  min-width:0;
-  height:44px;
-  border:1px solid #b5d9f0;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#eaf6fc;
-  font-weight:700;
-  font-size:.88rem;
+.seat {
+  height: 44px;
+  min-width: 0;
+  border: 1px solid #b5d9f0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf6fc;
+  font-weight: 700;
+  font-size: .88rem;
+  white-space: nowrap;
 }
 
-.seat.taken{
-  background:#a7d8f4;
-  border-color:#8cc8eb;
+.seat.taken {
+  background: #a7d8f4;
+  border-color: #8cc8eb;
 }
 
-.aisle{
-  min-width:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#a8bed0;
+.aisle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8bed0;
+  min-width: 0;
 }
 
-/* PUBLIC ROSTER */
+/* =========================
+   SEARCH
+   ========================= */
 
-.search-label{
-  display:block;
-  font-size:.85rem;
-  margin:8px 0;
+.search-label {
+  display: block;
+  font-size: .85rem;
+  margin: 8px 0;
 }
 
-.search{
-  width:100%;
-  padding:13px 15px;
-  border:1px solid #b8dcf1;
-  border-radius:12px;
-  background:white;
-  color:var(--navy);
-  outline-color:#75b8e3;
+.search {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #b8dcf1;
+  border-radius: 12px;
+  background: white;
+  color: var(--navy);
+  outline-color: #75b8e3;
 }
 
-.table{
-  width:100%;
-  border-collapse:collapse;
-  margin-top:12px;
+/* =========================
+   V3.6 RESPONSIVE NAME TABLE
+   ========================= */
+
+.table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 12px;
 }
 
-.table th{
-  text-align:left;
-  background:#e2f2fb;
-  padding:13px;
+.table th {
+  text-align: left;
+  background: #e2f2fb;
+  padding: 13px;
+  vertical-align: middle;
 }
 
-.table th:last-child,
-.table td:last-child{
-  text-align:center;
-  width:180px;
-  white-space:nowrap;
+.table th:first-child {
+  white-space: nowrap;
+  border-radius: 8px 0 0 8px;
 }
 
-.table td{
-  padding:13px;
-  border-bottom:1px solid #e4edf3;
+.table th:last-child {
+  width: 150px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 0 8px 8px 0;
 }
 
-.empty{
-  padding:15px 0;
-  color:var(--muted);
-  font-size:.9rem;
+.table td {
+  padding: 13px;
+  border-bottom: 1px solid #e4edf3;
+  vertical-align: middle;
+  line-height: 1.65;
 }
 
-.footer{
-  text-align:center;
-  font-size:.78rem;
-  color:#7893a8;
-  margin-top:23px;
+.table td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-.heart{color:#f39db8}
+.table td:last-child:not([colspan]) {
+  width: 150px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 
-/* MOBILE RESPONSIVE - V3.5 */
+.table td[colspan] {
+  width: auto;
+  text-align: left;
+  white-space: normal;
+  font-weight: normal;
+}
 
-@media(max-width:600px){
+.empty {
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
 
-  .shell{
-    margin:15px auto 30px;
+.footer {
+  text-align: center;
+  font-size: .78rem;
+  color: #7893a8;
+  margin-top: 23px;
+}
+
+.heart {
+  color: #f39db8;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .shell {
+    width: calc(100% - 24px);
+    margin: 15px auto 30px;
   }
 
-  .hero{
-    padding:24px 12px;
+  .hero {
+    padding: 24px 12px;
   }
 
-  .panel{
-    padding:18px 14px;
+  .panel {
+    padding: 18px 12px;
   }
 
-  .seat-wrap{
-    width:100%;
-    min-width:0;
-    padding-bottom:4px;
-  }
-
-  .seats{
-    width:100%;
-    min-width:0;
-    max-width:100%;
+  .seats {
     grid-template-columns:
-      repeat(4,minmax(0,1fr))
+      repeat(4, minmax(0, 1fr))
       10px
-      repeat(4,minmax(0,1fr));
-    gap:4px;
+      repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
   }
 
-  .seat{
-    width:100%;
-    min-width:0;
-    height:auto;
-    aspect-ratio:1 / 1.12;
-    font-size:clamp(10px,3vw,14px);
-    border-radius:7px;
-    padding:0;
+  .seat {
+    height: 36px;
+    border-radius: 8px;
+    font-size: .78rem;
   }
 
-  .aisle{
-    min-width:0;
-    font-size:11px;
+  .aisle {
+    font-size: .72rem;
   }
 
-  .stage{
-    width:100%;
-    padding:10px;
-    margin-bottom:12px;
+  .links {
+    flex-direction: column;
   }
 
-  .links{
-    flex-direction:column;
+  .link {
+    width: 100%;
   }
 
-  .link{
-    width:100%;
+  .date-pill {
+    font-size: .9rem;
+    padding: 10px 14px;
   }
 
-  .date-pill{
-    font-size:.9rem;
+  .table th {
+    font-size: .78rem;
+    padding: 11px 6px;
   }
 
-  .table th:last-child,
-  .table td:last-child{
-    width:145px;
-    white-space:nowrap;
+  .table th:last-child {
+    width: 112px;
+    white-space: nowrap;
   }
 
-  .table th{
-    font-size:.86rem;
-    padding:11px 7px;
+  .table td {
+    font-size: .85rem;
+    padding: 12px 6px;
+    line-height: 1.6;
   }
 
-  .table td{
-    padding:11px 7px;
+  .table td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .table td:last-child:not([colspan]) {
+    width: 112px;
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+    font-size: .9rem;
+  }
+
+  .table td[colspan] {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .search {
+    font-size: 16px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE SCREENS
+   ========================= */
+
+@media (max-width: 360px) {
+
+  .shell {
+    width: calc(100% - 16px);
+  }
+
+  .panel {
+    padding: 16px 10px;
+  }
+
+  .seats {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr))
+      8px
+      repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .seat {
+    height: 32px;
+    font-size: .72rem;
+    border-radius: 6px;
+  }
+
+  .table th {
+    font-size: .72rem;
+    padding: 10px 5px;
+  }
+
+  .table th:last-child {
+    width: 100px;
+  }
+
+  .table td {
+    font-size: .8rem;
+    padding: 11px 5px;
+  }
+
+  .table td:last-child:not([colspan]) {
+    width: 100px;
   }
 }
 </style>
 </head>
 
 <body>
+
 <main class="shell">
 
   <header class="hero">
-    <div class="kicker">PARK'S BIRTHDAY &amp; GRADUATION 2027</div>
+
+    <div class="kicker">
+      PARK'S BIRTHDAY &amp; GRADUATION 2027
+    </div>
+
     <h1>สิ่งเล็ก ๆ ที่เรียกว่าเรา</h1>
-    <p class="english">A Little Thing Called Us</p>
-    <div class="date-pill">13 กุมภาพันธ์ 2570 · 12.00–15.00 น.</div>
-    <p class="sub">Picnic Hotel Bangkok · ซอยรางน้ำ</p>
-    <p class="sub">ประกาศรายชื่อและผังที่นั่ง</p>
+
+    <p class="english">
+      A Little Thing Called Us
+    </p>
+
+    <div class="date-pill">
+      13 กุมภาพันธ์ 2570 · 12.00–15.00 น.
+    </div>
+
+    <p class="sub">
+      Picnic Hotel Bangkok · ซอยรางน้ำ
+    </p>
+
+    <p class="sub">
+      ประกาศรายชื่อและผังที่นั่ง
+    </p>
+
   </header>
 
   <section class="panel" aria-labelledby="info-title">
-    <h2 id="info-title">📣 ประกาศและระยะเวลาตรวจสอบ</h2>
+
+    <h2 id="info-title">
+      📣 ประกาศและระยะเวลาตรวจสอบ
+    </h2>
 
     <div class="callout">
-      <strong>เริ่มประกาศรายชื่อ 25 ธันวาคม 2569 เวลา 19.00 น.</strong>
+
+      <strong>
+        เริ่มประกาศรายชื่อ 25 ธันวาคม 2569 เวลา 19.00 น.
+      </strong>
+
       <div>
         ทีมงานตรวจสอบการลงทะเบียนและหลักฐานการโอนเงินภายใน 2 วันนับจากเวลาส่งแบบฟอร์ม หากยังไม่พบรายชื่อ กรุณา DM แจ้งชื่อที่ลงทะเบียนพร้อมหลักฐานการโอนเงิน
         <strong>ห้ามส่งภาพสลิปในที่สาธารณะ</strong>
       </div>
+
     </div>
 
     <div class="links">
+
       <a class="link primary"
          href="https://x.com/Atdpark_FC"
          target="_blank"
@@ -378,35 +527,55 @@ button,input,a{font:inherit}
         DM ติดต่อบ้าน
       </a>
 
-      <button class="link" id="refresh" type="button">
+      <button class="link"
+              id="refresh"
+              type="button">
         ↻ อัปเดตรายชื่อ
       </button>
+
     </div>
+
   </section>
 
   <section class="panel" aria-labelledby="seat-title">
-    <h2 id="seat-title">🪑 ผังที่นั่ง · SEAT PLAN</h2>
 
-    <div class="stage">STAGE / เวที</div>
+    <h2 id="seat-title">
+      🪑 ผังที่นั่ง · SEAT PLAN
+    </h2>
+
+    <div class="stage">
+      STAGE / เวที
+    </div>
 
     <div class="seat-wrap">
+
       <div class="seats"
            id="seats"
            aria-label="ผังที่นั่ง 7 แถว แถวละ 8 ที่นั่ง">
       </div>
+
     </div>
 
     <div class="callout" style="margin-top:16px">
+
       <strong>หมายเหตุ:</strong>
-      กรุณาจำหมายเลขที่นั่งของท่าน เพื่อแจ้งเจ้าหน้าที่เมื่อลงทะเบียนหน้างาน<br>
+      กรุณาจำหมายเลขที่นั่งของท่าน เพื่อแจ้งเจ้าหน้าที่เมื่อลงทะเบียนหน้างาน
+
+      <br>
+
       <span class="note">
         Note: Please remember your seat number and tell the staff during event check-in.
       </span>
+
     </div>
+
   </section>
 
   <section class="panel" aria-labelledby="roster-title">
-    <h2 id="roster-title">รายชื่อผู้ได้รับสิทธิ์เข้าร่วมงาน</h2>
+
+    <h2 id="roster-title">
+      รายชื่อผู้ได้รับสิทธิ์เข้าร่วมงาน
+    </h2>
 
     <p class="note"
        id="status"
@@ -426,25 +595,30 @@ button,input,a{font:inherit}
            placeholder="Search name / ค้นหาชื่อ">
 
     <table class="table">
+
       <thead>
         <tr>
-          <th>ชื่อ / Name</th>
-          <th>ที่นั่ง / Seat No.</th>
+          <th scope="col">ชื่อ / Name</th>
+          <th scope="col">ที่นั่ง / Seat No.</th>
         </tr>
       </thead>
 
       <tbody id="names">
+
         <tr>
           <td colspan="2" class="empty">
             ยังไม่มีรายชื่อที่เผยแพร่
           </td>
         </tr>
+
       </tbody>
+
     </table>
 
     <p class="note">
       รายชื่อจะปรากฏหลังตรวจสอบการโอนเงินผ่านแล้ว และได้รับการจัดหมายเลขที่นั่งเท่านั้น
     </p>
+
   </section>
 
   <footer class="footer">
@@ -456,73 +630,98 @@ button,input,a{font:inherit}
 <script>
 'use strict';
 
-const OPEN_AT=Date.parse('2026-12-25T19:00:00+07:00');
-const seats=document.getElementById('seats');
-const status=document.getElementById('status');
-const names=document.getElementById('names');
-const search=document.getElementById('search');
+const OPEN_AT = Date.parse(
+  '2026-12-25T19:00:00+07:00'
+);
 
-let published=[];
+const seats = document.getElementById('seats');
+const status = document.getElementById('status');
+const names = document.getElementById('names');
+const search = document.getElementById('search');
 
-for(let r=0;r<7;r++){
-  const base=r*8;
+let published = [];
 
-  const numbers=[
-    base+7,
-    base+5,
-    base+3,
-    base+1,
+/* BUILD 56 SEATS */
+
+for (let r = 0; r < 7; r++) {
+
+  const base = r * 8;
+
+  const numbers = [
+    base + 7,
+    base + 5,
+    base + 3,
+    base + 1,
     null,
-    base+2,
-    base+4,
-    base+6,
-    base+8
+    base + 2,
+    base + 4,
+    base + 6,
+    base + 8
   ];
 
-  for(const number of numbers){
-    const div=document.createElement('div');
-    div.className=number===null?'aisle':'seat';
-    div.textContent=number===null?'│':number;
+  for (const number of numbers) {
 
-    if(number!==null){
-      div.dataset.seat=number;
+    const div = document.createElement('div');
+
+    div.className =
+      number === null ? 'aisle' : 'seat';
+
+    div.textContent =
+      number === null ? '│' : number;
+
+    if (number !== null) {
+      div.dataset.seat = number;
     }
 
     seats.appendChild(div);
   }
 }
 
-function render(){
-  const q=search.value.trim().toLocaleLowerCase('en');
+/* RENDER ATTENDEE LIST */
 
-  const matching=published.filter(
-    x=>x.name.toLocaleLowerCase('en').includes(q)
+function render() {
+
+  const q = search.value
+    .trim()
+    .toLocaleLowerCase('en');
+
+  const matching = published.filter(
+    x => x.name.toLocaleLowerCase('en').includes(q)
   );
 
   names.replaceChildren();
 
-  if(!matching.length){
-    const tr=document.createElement('tr');
-    const td=document.createElement('td');
+  if (!matching.length) {
 
-    td.colSpan=2;
-    td.className='empty';
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
 
-    td.textContent=published.length
-      ?'ไม่พบชื่อที่ค้นหา'
-      :'ยังไม่มีรายชื่อที่เผยแพร่';
+    td.colSpan = 2;
+    td.className = 'empty';
+
+    td.textContent = published.length
+      ? 'ไม่พบชื่อที่ค้นหา'
+      : 'ยังไม่มีรายชื่อที่เผยแพร่';
 
     tr.append(td);
     names.append(tr);
+
     return;
   }
 
-  for(const item of matching){
-    const tr=document.createElement('tr');
+  for (const item of matching) {
 
-    for(const v of [item.name,String(item.seat)]){
-      const td=document.createElement('td');
-      td.textContent=v;
+    const tr = document.createElement('tr');
+
+    for (const v of [
+      item.name,
+      String(item.seat)
+    ]) {
+
+      const td = document.createElement('td');
+
+      td.textContent = v;
+
       tr.append(td);
     }
 
@@ -530,68 +729,105 @@ function render(){
   }
 }
 
-async function load(){
-  published=[];
+/* UPDATE SEAT COLORS */
 
-  if(Date.now()<OPEN_AT){
-    status.textContent='รายชื่อจะเปิดให้ตรวจสอบวันที่ 25 ธันวาคม 2569 เวลา 19.00 น. (เวลาประเทศไทย)';
+function updateSeatColors() {
+
+  const takenSeats = new Set(
+    published.map(p => p.seat)
+  );
+
+  document.querySelectorAll('.seat').forEach(el => {
+
+    el.classList.toggle(
+      'taken',
+      takenSeats.has(Number(el.dataset.seat))
+    );
+
+  });
+}
+
+/* LOAD PUBLIC ROSTER */
+
+async function load() {
+
+  published = [];
+
+  if (Date.now() < OPEN_AT) {
+
+    status.textContent =
+      'รายชื่อจะเปิดให้ตรวจสอบวันที่ 25 ธันวาคม 2569 เวลา 19.00 น. (เวลาประเทศไทย)';
+
+    updateSeatColors();
     render();
+
     return;
   }
 
-  try{
-    const resp=await fetch(
-      './roster.json?ts='+Date.now(),
-      {cache:'no-store'}
+  try {
+
+    const resp = await fetch(
+      './roster.json?ts=' + Date.now(),
+      { cache: 'no-store' }
     );
 
-    if(!resp.ok){
+    if (!resp.ok) {
       throw new Error('not available');
     }
 
-    const data=await resp.json();
+    const data = await resp.json();
 
-    if(data.published!==true || !Array.isArray(data.people)){
-      status.textContent='ยังไม่มีรายชื่อที่เผยแพร่';
+    if (
+      data.published !== true ||
+      !Array.isArray(data.people)
+    ) {
+
+      status.textContent =
+        'ยังไม่มีรายชื่อที่เผยแพร่';
+
+      updateSeatColors();
       render();
+
       return;
     }
 
-    published=data.people.filter(
-      x=>x
-      &&typeof x.name==='string'
-      &&/^[A-Za-z][A-Za-z .'-]{0,119}$/.test(x.name)
-      &&Number.isInteger(x.seat)
-      &&x.seat>=1
-      &&x.seat<=56
-    ).map(
-      x=>({name:x.name,seat:x.seat})
-    ).sort(
-      (a,b)=>a.seat-b.seat
-    );
+    published = data.people
+      .filter(x =>
+        x &&
+        typeof x.name === 'string' &&
+        /^[A-Za-z][A-Za-z .'-]{0,119}$/.test(x.name) &&
+        Number.isInteger(x.seat) &&
+        x.seat >= 1 &&
+        x.seat <= 56
+      )
+      .map(x => ({
+        name: x.name,
+        seat: x.seat
+      }))
+      .sort((a, b) => a.seat - b.seat);
 
-    status.textContent='รายชื่อด้านล่างเป็นผู้ที่ตรวจสอบผ่านและได้รับหมายเลขที่นั่งแล้ว';
+    status.textContent =
+      'รายชื่อด้านล่างเป็นผู้ที่ตรวจสอบผ่านและได้รับหมายเลขที่นั่งแล้ว';
 
-  }catch(e){
-    status.textContent='ไม่สามารถโหลดรายชื่อได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง';
+  } catch (e) {
+
+    status.textContent =
+      'ไม่สามารถโหลดรายชื่อได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง';
+
   }
 
-  document.querySelectorAll('.seat').forEach(
-    el=>el.classList.toggle(
-      'taken',
-      published.some(
-        p=>p.seat===Number(el.dataset.seat)
-      )
-    )
-  );
-
+  updateSeatColors();
   render();
 }
 
-search.addEventListener('input',render);
-document.getElementById('refresh').addEventListener('click',load);
+search.addEventListener('input', render);
+
+document
+  .getElementById('refresh')
+  .addEventListener('click', load);
 
 load();
+
 </script>
 
 </body>
