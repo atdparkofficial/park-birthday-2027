@@ -1,9 +1,11 @@
+
 name: Publish public attendee list
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    # Bangkok (UTC+7): 00:00, 06:00, 12:00, 18:00
+    - cron: '0 5,11,17,23 * * *'
   push:
     branches: [main]
     paths:
@@ -13,19 +15,16 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: park-pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
+    name: Build and validate public roster
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 5
     steps:
       - name: Check out website files
         uses: actions/checkout@v4
@@ -34,15 +33,84 @@ jobs:
         env:
           PARK_ROSTER_API_URL: ${{ secrets.PARK_ROSTER_API_URL }}
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp index.html _site/index.html
           python3 scripts/fetch_roster.py _site/roster.json
 
+      - name: Validate public files and privacy
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          test -s _site/roster.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path('_site/roster.json').read_text(encoding='utf-8'))
+          assert isinstance(data, dict)
+          assert set(data) == {'published', 'people', 'updatedAt'}, 'Unexpected top-level fields'
+          assert type(data['published']) is bool
+          assert isinstance(data['people'], list)
+          assert data['updatedAt'] is None or isinstance(data['updatedAt'], str)
+          assert len(data['people']) <= 56
+          if not data['published']:
+              assert data['people'] == [], 'Unpublished roster must contain no people'
+          seats = set()
+          for p in data['people']:
+              assert isinstance(p, dict) and set(p) == {'name', 'seat'}, 'Private or unexpected fields'
+              assert isinstance(p['name'], str) and 1 <= len(p['name'].strip()) <= 120
+              assert type(p['seat']) is int and 1 <= p['seat'] <= 56
+              assert p['seat'] not in seats, 'Duplicate seat'
+              seats.add(p['seat'])
+          print(f"Validated public data: published={data['published']}, names={len(data['people'])}")
+          PY
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+          retention-days: 1
 
-      - name: Deploy to GitHub Pages
-        id: deployment
+  deploy:
+    name: Deploy verified website
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
+    steps:
+      - name: Allow uploaded artifact metadata to become visible
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages (attempt 1)
+        id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Wait before retry 2
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (attempt 2)
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retry 3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (attempt 3)
+        id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: Report deployment result
+        if: success()
+        run: echo 'GitHub Pages deployment completed successfully.' >> "$GITHUB_STEP_SUMMARY"
