@@ -8,7 +8,7 @@
 <meta name="description" content="สิ่งเล็ก ๆ ที่เรียกว่าเรา — ประกาศรายชื่อผู้ได้รับสิทธิ์และผังที่นั่ง">
 <title>สิ่งเล็ก ๆ ที่เรียกว่าเรา | A Little Thing Called Us</title>
 
-<!-- PARK'S BIRTHDAY 2027 — V3.6 -->
+<!-- PARK'S BIRTHDAY 2027 — V4.3 -->
 
 <style>
 :root {
@@ -459,12 +459,63 @@ button, input, a {
     width: 100px;
   }
 }
+
+/* FAN ACTIVITIES — GAME 2 & GAME 3 */
+.activity-intro { color: var(--muted); line-height: 1.75; margin: -5px 0 16px; }
+.activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.activity-card { min-width: 0; background: #f0f8fe; border: 1px solid var(--stroke); border-radius: 18px; padding: 19px; display: flex; flex-direction: column; gap: 10px; }
+.activity-card:nth-child(2) { background: #fff5f7; border-color: #f3d3de; }
+.activity-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.6; }
+.activity-card p { margin: 0; line-height: 1.75; font-size: .92rem; }
+.activity-en { color: var(--muted); font-size: .84rem !important; }
+.activity-card .link { margin-top: auto; text-align: center; min-height: 46px; }
+.activity-card .link:focus-visible { outline: 3px solid #225e92; outline-offset: 3px; }
+@media (max-width: 600px) { .activity-grid { grid-template-columns: 1fr; } .activity-card { padding: 16px; } }
+
+
+/* V3.8 bilingual navigation and event schedule */
+.language-bar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.lang-btn{border:1px solid #b7d9ef;background:#fffaf1;color:#1b4169;border-radius:999px;padding:8px 17px;cursor:pointer;font-weight:700}
+.lang-btn[aria-pressed="true"]{background:#1b4169;color:#fff;border-color:#1b4169}
+.quick-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0 18px}
+.quick-card{min-width:0;text-decoration:none;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:#fffdfa;border:1px solid #b8dff3;border-radius:18px;padding:15px 7px;color:#1b4169;box-shadow:0 5px 16px rgba(36,95,139,.05);transition:transform .15s,box-shadow .15s}
+.quick-card:hover,.quick-card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(36,95,139,.12)}
+.quick-card.pink{background:#fff2f6;border-color:#f3c4d5}
+.quick-card.blue{background:#eef7ff}
+.quick-icon{font-size:1.65rem;line-height:1.2}
+.quick-title{font-size:.91rem;font-weight:800;line-height:1.45}
+.quick-sub{font-size:.76rem;color:#647e94;line-height:1.4}
+/* V4.1: schedule as two columns per row: time/label | activity */
+.schedule-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:15px}
+.schedule-head,.schedule-item{display:grid;grid-template-columns:minmax(0,36%) minmax(0,64%);align-items:stretch;min-width:0}
+.schedule-head{font-weight:800;color:#173a66;font-size:.85rem;padding:0 10px 3px}
+.schedule-head>div:last-child{padding-left:12px}
+.schedule-item{background:#fff;border:1.5px solid #a9daf7;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px rgba(35,116,170,.04)}
+.schedule-item:nth-child(4),.schedule-item:nth-child(5),.schedule-item:nth-child(6){background:#fff7fa;border-color:#f3c6d8}
+.schedule-item:nth-child(7){background:#f1f9ff}
+.schedule-when,.schedule-what{min-width:0;display:flex;align-items:center;padding:12px 10px;line-height:1.45;overflow-wrap:anywhere}
+.schedule-when{border-right:2px solid #a9daf7;gap:6px;color:#173a66;font-weight:800;font-size:.92rem}
+.schedule-what{color:#274867;font-size:.91rem;padding-left:13px}
+.schedule-emoji{font-size:1.12rem;flex-shrink:0}
+@media(max-width:420px){.schedule-list{gap:7px}.schedule-head{font-size:.75rem}.schedule-when,.schedule-what{padding:10px 7px;font-size:.78rem}.schedule-what{padding-left:10px}.schedule-emoji{font-size:1rem}}
+#announcement,#event-schedule,#seat-plan,#roster{scroll-margin-top:16px}
+@media(max-width:650px){.quick-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-card{padding:13px 6px}.quick-menu .quick-card:last-child{grid-column:1 / -1}.quick-title{font-size:.88rem}.quick-sub{font-size:.73rem}}
+@media(max-width:390px){.quick-menu{gap:7px}.quick-card{padding:11px 4px}.quick-title{font-size:.82rem}.quick-sub{font-size:.69rem}}
+
+/* V4.3 — floating return-to-menu button */
+.back-to-menu{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:1000;width:48px;height:48px;border:1px solid #a9d4ef;border-radius:50%;background:#dbeefa;color:#1b4169;box-shadow:0 5px 18px rgba(27,65,105,.19);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s;font-size:25px;font-weight:bold;line-height:1}
+.back-to-menu.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-menu:hover{background:#b6ddf5;transform:translateY(-2px)}
+.back-to-menu:focus-visible{outline:3px solid #1b4169;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.back-to-menu{transition:none}}
+
 </style>
 </head>
 
 <body>
 
 <main class="shell">
+<div class="language-bar" role="group" aria-label="Select language / เลือกภาษา"><button class="lang-btn" type="button" data-lang="th" aria-pressed="true">ไทย</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button></div>
 
   <header class="hero">
 
@@ -472,41 +523,48 @@ button, input, a {
       PARK'S BIRTHDAY &amp; GRADUATION 2027
     </div>
 
-    <h1>สิ่งเล็ก ๆ ที่เรียกว่าเรา</h1>
+    <h1 data-th="สิ่งเล็ก ๆ ที่เรียกว่าเรา" data-en="A Little Thing Called Us">สิ่งเล็ก ๆ ที่เรียกว่าเรา</h1>
 
-    <p class="english">
-      A Little Thing Called Us
-    </p>
+    <p class="english" data-th="A Little Thing Called Us" data-en="สิ่งเล็ก ๆ ที่เรียกว่าเรา">A Little Thing Called Us</p>
 
     <div class="date-pill">
-      13 กุมภาพันธ์ 2570 · 12.00–15.00 น.
+      <span data-th="13 กุมภาพันธ์ 2570 · 12.00–15.00 น." data-en="13 February 2027 · 12:00–3:00 PM (GMT+7)">13 กุมภาพันธ์ 2570 · 12.00–15.00 น.</span>
     </div>
 
     <p class="sub">
-      Picnic Hotel Bangkok · ซอยรางน้ำ
+      <span data-th="Picnic Hotel Bangkok · ซอยรางน้ำ" data-en="Picnic Hotel Bangkok · Soi Rang Nam">Picnic Hotel Bangkok · ซอยรางน้ำ</span>
     </p>
 
     <p class="sub">
-      ประกาศรายชื่อและผังที่นั่ง
+      <span data-th="ประกาศรายชื่อและผังที่นั่ง" data-en="Attendee list & seating plan">ประกาศรายชื่อและผังที่นั่ง</span>
     </p>
 
   </header>
 
-  <section class="panel" aria-labelledby="info-title">
+
+  <nav id="top-menu" class="quick-menu" aria-label="Quick menu / เมนูลัด">
+    <a class="quick-card" href="#roster"><span class="quick-icon" aria-hidden="true">📋</span><span class="quick-title" data-th="รายชื่อ" data-en="Attendees">รายชื่อ</span><span class="quick-sub" data-th="ตรวจสอบรายชื่อ" data-en="Check attendee list">ตรวจสอบรายชื่อ</span></a>
+    <a class="quick-card" href="#seat-plan"><span class="quick-icon" aria-hidden="true">🪑</span><span class="quick-title" data-th="ผังที่นั่ง" data-en="Seat Plan">ผังที่นั่ง</span><span class="quick-sub" data-th="ดูหมายเลขที่นั่ง" data-en="Find your seat">ดูหมายเลขที่นั่ง</span></a>
+    <a class="quick-card" href="#event-schedule"><span class="quick-icon" aria-hidden="true">🗓️</span><span class="quick-title" data-th="กำหนดการ" data-en="Schedule">กำหนดการ</span><span class="quick-sub" data-th="กิจกรรมวันงาน" data-en="Event activities">กิจกรรมวันงาน</span></a>
+    <a class="quick-card pink" href="https://docs.google.com/forms/d/e/1FAIpQLSfMWo2pQWWgU8nR9fDamXmodROEnQ57OZEZiYPbCLc0ax5IWw/viewform?usp=header" target="_blank" rel="noopener noreferrer"><span class="quick-icon" aria-hidden="true">💌</span><span class="quick-title">GAME 2</span><span class="quick-sub" data-th="ส่งจดหมายถึงป้าค" data-en="Send Park a letter">ส่งจดหมายถึงป้าค</span></a>
+    <a class="quick-card pink" href="https://docs.google.com/forms/d/e/1FAIpQLSfkYNXVLKqoD2jv04KghErkVZDwy8sSnYFVzWRLOL9GJH37vA/viewform?usp=header" target="_blank" rel="noopener noreferrer"><span class="quick-icon" aria-hidden="true">🎬</span><span class="quick-title">GAME 3</span><span class="quick-sub" data-th="ส่งเรื่องที่อยากเคลียร์" data-en="Submit your story">ส่งเรื่องที่อยากเคลียร์</span></a>
+  </nav>
+
+  <section class="panel" id="announcement" aria-labelledby="info-title">
 
     <h2 id="info-title">
-      📣 ประกาศและระยะเวลาตรวจสอบ
+      <span data-th="📣 ประกาศและระยะเวลาตรวจสอบ" data-en="📣 Announcements & verification">📣 ประกาศและระยะเวลาตรวจสอบ</span>
     </h2>
 
     <div class="callout">
 
       <strong>
-        เริ่มประกาศรายชื่อ 25 ธันวาคม 2569 เวลา 19.00 น.
+        <span data-th="เริ่มประกาศรายชื่อ 25 ธันวาคม 2569 เวลา 19.00 น." data-en="Attendee list published from 25 Dec 2026, 7 PM (GMT+7)">เริ่มประกาศรายชื่อ 25 ธันวาคม 2569 เวลา 19.00 น.</span>
       </strong>
 
       <div>
-        ทีมงานตรวจสอบการลงทะเบียนและหลักฐานการโอนเงินภายใน 2 วันนับจากเวลาส่งแบบฟอร์ม หากยังไม่พบรายชื่อ กรุณา DM แจ้งชื่อที่ลงทะเบียนพร้อมหลักฐานการโอนเงิน
-        <strong>ห้ามส่งภาพสลิปในที่สาธารณะ</strong>
+        <span data-th="ทีมงานตรวจสอบการลงทะเบียนและหลักฐานการโอนเงินภายใน 2 วันนับจากเวลาส่งแบบฟอร์ม หากยังไม่พบรายชื่อ กรุณาติดต่อทีมงานผ่าน LINE พร้อมแจ้งชื่อที่ลงทะเบียนและหลักฐานการโอนเงิน" data-en="The team checks registrations and payment slips within 2 days of submission. If your name is missing, please contact the team via LINE with your registered name and proof of payment.">ทีมงานตรวจสอบการลงทะเบียนและหลักฐานการโอนเงินภายใน 2 วันนับจากเวลาส่งแบบฟอร์ม หากยังไม่พบรายชื่อ กรุณาติดต่อทีมงานผ่าน LINE พร้อมแจ้งชื่อที่ลงทะเบียนและหลักฐานการโอนเงิน</span>
+        <strong data-th="ห้ามส่งภาพสลิปในที่สาธารณะ" data-en="Do not post payment slips publicly.">ห้ามส่งภาพสลิปในที่สาธารณะ</strong>
       </div>
 
     </div>
@@ -517,34 +575,49 @@ button, input, a {
          href="https://x.com/Atdpark_FC"
          target="_blank"
          rel="noopener noreferrer">
-        ติดตามลิงก์ลงทะเบียนทาง X
+        <span data-th="ติดตามข่าวสารทาง X" data-en="Follow updates on X">ติดตามข่าวสารทาง X</span>
       </a>
 
       <a class="link"
-         href="https://x.com/Atdpark_FC"
+         href="https://lin.ee/nxioRo6"
          target="_blank"
          rel="noopener noreferrer">
-        DM ติดต่อบ้าน
+        <span data-th="ติดต่อทีมงาน" data-en="Contact the team">ติดต่อทีมงาน</span>
       </a>
 
       <button class="link"
               id="refresh"
               type="button">
-        ↻ อัปเดตรายชื่อ
+        <span data-th="↻ อัปเดตรายชื่อ" data-en="↻ Refresh list">↻ อัปเดตรายชื่อ</span>
       </button>
 
     </div>
 
   </section>
 
-  <section class="panel" aria-labelledby="seat-title">
+
+  <section class="panel" id="event-schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title" data-th="🎂 กำหนดการวันงาน" data-en="🎂 Event Schedule">🎂 กำหนดการวันงาน</h2>
+    <p class="note" data-th="วันเสาร์ที่ 13 กุมภาพันธ์ 2570 · 12.00–15.00 น. · Picnic Hotel Bangkok ซอยรางน้ำ" data-en="Saturday, 13 February 2027 · 12:00–3:00 PM · Picnic Hotel Bangkok, Soi Rang Nam">วันเสาร์ที่ 13 กุมภาพันธ์ 2570 · 12.00–15.00 น. · Picnic Hotel Bangkok ซอยรางน้ำ</p>
+    <div class="schedule-list" role="table" aria-label="Event Schedule">
+      <div class="schedule-head" role="row"><div role="columnheader" data-th="เวลา / รายการ" data-en="Time / Item">เวลา / รายการ</div><div role="columnheader" data-th="รายละเอียดกิจกรรม" data-en="Activity">รายละเอียดกิจกรรม</div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">💌</span><span data-th="12.00–13.00 น." data-en="12:00–1:00 PM">12.00–13.00 น.</span></div><div class="schedule-what" role="cell"><span data-th="ลงทะเบียน / เขียนจดหมาย" data-en="Registration / Write a letter">ลงทะเบียน / เขียนจดหมาย</span></div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">📣</span><span data-th="13.00–13.05 น." data-en="1:00–1:05 PM">13.00–13.05 น.</span></div><div class="schedule-what" role="cell"><span data-th="เปิดงาน" data-en="Opening">เปิดงาน</span></div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">🎮</span><span data-th="GAME 1" data-en="GAME 1">GAME 1</span></div><div class="schedule-what" role="cell"><span data-th="เรื่องเล็ก ๆ ที่เราตรงกัน" data-en="The Little Things We Have in Common">เรื่องเล็ก ๆ ที่เราตรงกัน</span></div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">💌</span><span data-th="GAME 2" data-en="GAME 2">GAME 2</span></div><div class="schedule-what" role="cell"><span data-th="เรื่องเล็ก ๆ ที่อยากบอกเธอ" data-en="The Little Things I Want to Tell You">เรื่องเล็ก ๆ ที่อยากบอกเธอ</span></div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">🎬</span><span data-th="GAME 3" data-en="GAME 3">GAME 3</span></div><div class="schedule-what" role="cell"><span data-th="เรื่องเล็ก ๆ ที่ต้องเคลียร์!" data-en="The Little Things We Need to Clear!">เรื่องเล็ก ๆ ที่ต้องเคลียร์!</span></div></div>
+      <div class="schedule-item" role="row"><div class="schedule-when" role="cell"><span class="schedule-emoji" aria-hidden="true">👋</span><span data-th="Hi-Bye" data-en="Hi-Bye">Hi-Bye</span></div><div class="schedule-what" role="cell"><span data-th="ส่งท้ายกิจกรรม 💗" data-en="Farewell &amp; Hi-Bye 💗">ส่งท้ายกิจกรรม 💗</span></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="seat-plan" aria-labelledby="seat-title">
 
     <h2 id="seat-title">
-      🪑 ผังที่นั่ง · SEAT PLAN
+      <span data-th="🪑 ผังที่นั่ง · SEAT PLAN" data-en="🪑 Seating Plan">🪑 ผังที่นั่ง · SEAT PLAN</span>
     </h2>
 
     <div class="stage">
-      STAGE / เวที
+      <span data-th="STAGE / เวที" data-en="STAGE">STAGE / เวที</span>
     </div>
 
     <div class="seat-wrap">
@@ -558,23 +631,16 @@ button, input, a {
 
     <div class="callout" style="margin-top:16px">
 
-      <strong>หมายเหตุ:</strong>
-      กรุณาจำหมายเลขที่นั่งของท่าน เพื่อแจ้งเจ้าหน้าที่เมื่อลงทะเบียนหน้างาน
-
-      <br>
-
-      <span class="note">
-        Note: Please remember your seat number and tell the staff during event check-in.
-      </span>
+      <span data-th="หมายเหตุ: กรุณาจำหมายเลขที่นั่งของท่าน เพื่อแจ้งเจ้าหน้าที่เมื่อลงทะเบียนหน้างาน" data-en="Please remember your seat number and tell the staff during event check-in.">หมายเหตุ: กรุณาจำหมายเลขที่นั่งของท่าน เพื่อแจ้งเจ้าหน้าที่เมื่อลงทะเบียนหน้างาน</span>
 
     </div>
 
   </section>
 
-  <section class="panel" aria-labelledby="roster-title">
+  <section class="panel" id="roster" aria-labelledby="roster-title">
 
     <h2 id="roster-title">
-      รายชื่อผู้ได้รับสิทธิ์เข้าร่วมงาน
+      <span data-th="รายชื่อผู้ได้รับสิทธิ์เข้าร่วมงาน" data-en="Confirmed Attendee List">รายชื่อผู้ได้รับสิทธิ์เข้าร่วมงาน</span>
     </h2>
 
     <p class="note"
@@ -585,7 +651,7 @@ button, input, a {
     </p>
 
     <label class="search-label" for="search">
-      ค้นหาชื่อภาษาอังกฤษในรายชื่อประกาศ
+      <span data-th="ค้นหาชื่อภาษาอังกฤษในรายชื่อประกาศ" data-en="Search for your registered English name">ค้นหาชื่อภาษาอังกฤษในรายชื่อประกาศ</span>
     </label>
 
     <input class="search"
@@ -598,8 +664,8 @@ button, input, a {
 
       <thead>
         <tr>
-          <th scope="col">ชื่อ / Name</th>
-          <th scope="col">ที่นั่ง / Seat No.</th>
+          <th scope="col"><span data-th="ชื่อ / Name" data-en="Name">ชื่อ / Name</span></th>
+          <th scope="col"><span data-th="ที่นั่ง / Seat No." data-en="Seat No.">ที่นั่ง / Seat No.</span></th>
         </tr>
       </thead>
 
@@ -616,7 +682,7 @@ button, input, a {
     </table>
 
     <p class="note">
-      รายชื่อจะปรากฏหลังตรวจสอบการโอนเงินผ่านแล้ว และได้รับการจัดหมายเลขที่นั่งเท่านั้น
+      <span data-th="รายชื่อจะปรากฏหลังตรวจสอบการโอนเงินผ่านแล้ว และได้รับการจัดหมายเลขที่นั่งเท่านั้น" data-en="Names appear only after payment verification and seat assignment.">รายชื่อจะปรากฏหลังตรวจสอบการโอนเงินผ่านแล้ว และได้รับการจัดหมายเลขที่นั่งเท่านั้น</span>
     </p>
 
   </section>
@@ -640,6 +706,23 @@ const names = document.getElementById('names');
 const search = document.getElementById('search');
 
 let published = [];
+let currentLang = 'th';
+const translations = {
+  th: {empty:'ยังไม่มีรายชื่อที่เผยแพร่',notFound:'ไม่พบชื่อที่ค้นหา',before:'รายชื่อจะเปิดให้ตรวจสอบวันที่ 25 ธันวาคม 2569 เวลา 19.00 น. (เวลาประเทศไทย)',confirmed:'รายชื่อด้านล่างเป็นผู้ที่ตรวจสอบผ่านและได้รับหมายเลขที่นั่งแล้ว',error:'ไม่สามารถโหลดรายชื่อได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง'},
+  en: {empty:'No attendee names have been published yet.',notFound:'No matching name found.',before:'The attendee list opens on 25 December 2026 at 7 PM (GMT+7).',confirmed:'The names below have been verified and assigned seat numbers.',error:'Unable to load the attendee list. Please try again.'}
+};
+let statusKey = 'before';
+function setStatus(key) { statusKey = key; status.textContent = translations[currentLang][key]; }
+function setLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'th';
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-th][data-en]').forEach(el => { el.textContent = el.dataset[currentLang]; });
+  document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
+  search.placeholder = currentLang === 'th' ? 'Search name / ค้นหาชื่อ' : 'Search registered name';
+  setStatus(statusKey);
+  render();
+}
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
 
 /* BUILD 56 SEATS */
 
@@ -700,8 +783,8 @@ function render() {
     td.className = 'empty';
 
     td.textContent = published.length
-      ? 'ไม่พบชื่อที่ค้นหา'
-      : 'ยังไม่มีรายชื่อที่เผยแพร่';
+      ? translations[currentLang].notFound
+      : translations[currentLang].empty;
 
     tr.append(td);
     names.append(tr);
@@ -755,8 +838,7 @@ async function load() {
 
   if (Date.now() < OPEN_AT) {
 
-    status.textContent =
-      'รายชื่อจะเปิดให้ตรวจสอบวันที่ 25 ธันวาคม 2569 เวลา 19.00 น. (เวลาประเทศไทย)';
+    setStatus('before');
 
     updateSeatColors();
     render();
@@ -782,8 +864,7 @@ async function load() {
       !Array.isArray(data.people)
     ) {
 
-      status.textContent =
-        'ยังไม่มีรายชื่อที่เผยแพร่';
+      setStatus('empty');
 
       updateSeatColors();
       render();
@@ -806,13 +887,11 @@ async function load() {
       }))
       .sort((a, b) => a.seat - b.seat);
 
-    status.textContent =
-      'รายชื่อด้านล่างเป็นผู้ที่ตรวจสอบผ่านและได้รับหมายเลขที่นั่งแล้ว';
+    setStatus('confirmed');
 
   } catch (e) {
 
-    status.textContent =
-      'ไม่สามารถโหลดรายชื่อได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง';
+    setStatus('error');
 
   }
 
@@ -828,6 +907,26 @@ document
 
 load();
 
+</script>
+
+<button type="button" id="backToMenu" class="back-to-menu" aria-label="กลับไปยังเมนูด้านบน / Back to menu" title="กลับไปยังเมนูด้านบน / Back to menu" aria-hidden="true" tabindex="-1">↑</button>
+<script>
+(function(){
+  const btn=document.getElementById('backToMenu');
+  const menu=document.getElementById('top-menu');
+  if(!btn||!menu)return;
+  function update(){
+    const show=window.scrollY>240;
+    btn.classList.toggle('is-visible',show);
+    btn.setAttribute('aria-hidden',String(!show));
+    btn.tabIndex=show?0:-1;
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  btn.addEventListener('click',function(){
+    menu.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  });
+  update();
+})();
 </script>
 
 </body>
